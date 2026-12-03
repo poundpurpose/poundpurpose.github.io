@@ -34,6 +34,7 @@ canvas{width:100%;height:240px;display:block;margin-top:24px}
 .product-icon{background:#103c35;border-radius:12px;padding:28px;text-align:center;font-size:40px}
 .entry{padding:14px 0;border-bottom:1px solid #263749;overflow-wrap:anywhere}
 footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font-size:13px;line-height:1.8}
+[hidden]{display:none!important} button:disabled{opacity:.5;cursor:wait}
 </style>
 </head>
 <body>
@@ -43,6 +44,7 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <div class="muted">Your money. Your future.</div>
 <nav>
 <a href="#home">Home</a>
+<a href="#account">Account</a>
 <a href="#dashboard">Dashboard</a>
 <a href="#calculator">Invest</a>
 <a href="#goals">Goals</a>
@@ -59,9 +61,10 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <a class="button" href="#dashboard">My Dashboard</a>
 </div>
 
-<section id="dashboard">
+<section id="account"><div class="card"><h2>Your PoundPurpose account</h2><p class="muted">Development preview. Use test data only.</p><p id="authStatus" role="status" class="muted">Connecting...</p><form id="authForm"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><label for="password">Password (12+ characters)</label><input id="password" type="password" autocomplete="current-password" minlength="12"><button type="submit">Sign in</button> <button type="button" id="signup" class="secondary">Create account</button> <button type="button" id="reset" class="secondary">Forgot password</button></form><form id="recovery" hidden><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" required autocomplete="new-password"><button>Set new password</button></form><button id="logout" hidden>Sign out</button> <button id="reloadCloud" hidden class="secondary">Refresh cloud data</button></div></section>
+<section id="dashboard" hidden>
 <h2>Your Wealth Dashboard</h2>
-<p class="muted">Your example balances are saved locally in this browser.</p>
+<p class="muted">Your test balances are saved to your account.</p>
 <div class="grid">
 <div class="card">
 <h3>Net Worth</h3>
@@ -78,11 +81,11 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 </div>
 <div class="card">
 <label for="investments">Investments (£)</label>
-<input id="investments" type="number" min="0" max="1000000000" value="0">
+<input id="investments" type="number" min="0" max="1000000000" value="0" step="0.01">
 <label for="savings">Savings (£)</label>
-<input id="savings" type="number" min="0" max="1000000000" value="0">
+<input id="savings" type="number" min="0" max="1000000000" value="0" step="0.01">
 <label for="debt">Outstanding debt (£)</label>
-<input id="debt" type="number" min="0" max="1000000000" value="0">
+<input id="debt" type="number" min="0" max="1000000000" value="0" step="0.01">
 <button onclick="updateDashboard()">Save Dashboard</button>
 <p class="muted" id="saveStatus"></p>
 </div>
@@ -92,9 +95,9 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <h2>Investment Growth Calculator</h2>
 <div class="card">
 <label for="initial">Starting investment (£)</label>
-<input id="initial" type="number" min="0" max="1000000000" value="1000">
+<input id="initial" type="number" min="0" max="1000000000" value="1000" step="0.01">
 <label for="monthly">Monthly contribution (£)</label>
-<input id="monthly" type="number" min="0" max="1000000" value="500">
+<input id="monthly" type="number" min="0" max="1000000" value="500" step="0.01">
 <label for="rate">Annual return (%)</label>
 <input id="rate" type="number" min="-99" max="100" step="0.1" value="7">
 <label for="years">Duration (years)</label>
@@ -110,21 +113,21 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 </div>
 </section>
 
-<section id="goals">
+<section id="goals" hidden>
 <h2>My Financial Goals</h2>
 <div class="card">
 <label for="goalName">Goal name</label>
 <input id="goalName" maxlength="60" placeholder="e.g. First £100,000">
 <label for="goalTarget">Target (£)</label>
-<input id="goalTarget" type="number" min="1" max="1000000000" value="100000">
+<input id="goalTarget" type="number" min="1" max="1000000000" value="100000" step="0.01">
 <label for="goalCurrent">Current progress (£)</label>
-<input id="goalCurrent" type="number" min="0" max="1000000000" value="0">
+<input id="goalCurrent" type="number" min="0" max="1000000000" value="0" step="0.01">
 <button onclick="addGoal()">Add Financial Goal</button>
 </div>
 <div id="goalList"></div>
 </section>
 
-<section id="tracker">
+<section id="tracker" hidden>
 <h2>Contribution Tracker</h2>
 <div class="card">
 <h3>Total recorded contributions</h3>
@@ -143,11 +146,11 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <h2>Financial Freedom Calculator</h2>
 <div class="card">
 <label for="freedomStart">Current investments (£)</label>
-<input id="freedomStart" type="number" min="0" max="1000000000" value="1000">
+<input id="freedomStart" type="number" min="0" max="1000000000" value="1000" step="0.01">
 <label for="freedomTarget">Wealth target (£)</label>
-<input id="freedomTarget" type="number" min="1" max="1000000000" value="1000000">
+<input id="freedomTarget" type="number" min="1" max="1000000000" value="1000000" step="0.01">
 <label for="freedomMonthly">Monthly contribution (£)</label>
-<input id="freedomMonthly" type="number" min="0" max="1000000" value="500">
+<input id="freedomMonthly" type="number" min="0" max="1000000" value="500" step="0.01">
 <label for="freedomRate">Annual return (%)</label>
 <input id="freedomRate" type="number" min="-99" max="100" step="0.1" value="7">
 <button onclick="calculateFreedom()">Calculate Timeline</button>
@@ -200,42 +203,41 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <p class="muted">Proposed advanced analytics, exclusive resources and financial tracking tools. Not yet available.</p>
 </div>
 <div class="card">
-<h3>Privacy and local data</h3>
-<p class="muted">This prototype stores demonstration information in your browser. It is not encrypted or synchronised across devices. Do not enter confidential financial information.</p>
-<button class="danger" onclick="clearData()">Clear Saved Data</button>
+<h3>Privacy and test data</h3>
+<p class="muted">This prototype uses Supabase account storage. Do not enter confidential financial information. Existing Version 2 browser data is not imported.</p>
+
 </div>
 </section>
 
 <footer>
 <strong>PoundPurpose</strong><br>
 Build Wealth. Live Free.<br><br>
-Prototype Version 2.0<br>
+Prototype Version 3.0<br>
 Educational tools only. Not financial advice.<br>
-No live payments or customer accounts.<br>
+Test accounts only. No live payments.<br>
 © 2026 PoundPurpose
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
-const key='poundpurpose_v2';
 const defaults=()=>({investments:0,savings:0,debt:0,goals:[],contributions:[]});
-let data=defaults();
-try{
-const saved=JSON.parse(localStorage.getItem(key));
-if(saved&&Array.isArray(saved.goals)&&Array.isArray(saved.contributions)){
-data={...defaults(),...saved};
-}
-}catch(e){}
-
-function save(){
-try{
-localStorage.setItem(key,JSON.stringify(data));
-$('saveStatus').textContent='Saved on this device.';
-}catch(e){
-$('saveStatus').textContent='Browser storage unavailable.';
-}
-}
-
+let data=defaults(), user=null, busy=false, ready=false, recovering=false, generation=0;
+const db=window.supabase?.createClient('https://hgtydkyesyschamnflzj.supabase.co','sb_publishable_GnSiXVy5zVvlCSctVGbYHg_ZA15FTFf');
+const site='https://poundpurpose.github.io/';
+const status=t=>$('authStatus').textContent=t;
+function visibility(){for(const id of ['dashboard','goals','tracker']) $(id).hidden=!ready||recovering; $('authForm').hidden=!!user||recovering; $('logout').hidden=!user; $('reloadCloud').hidden=!user||recovering; $('recovery').hidden=!recovering;}
+function check(r){if(r.error)throw r.error;return r.data;}
+function paint(){loadDashboard();renderGoals();renderContributions();}
+async function loadCloud(){const g=++generation;ready=false;data=defaults();paint();visibility();if(!user||recovering)return;const uid=user.id;try{const [b,go,c]=await Promise.all([db.from('financial_balances').select('*').eq('user_id',uid).maybeSingle(),db.from('savings_goals').select('*').eq('user_id',uid).order('created_at').limit(50),db.from('contributions').select('*').eq('user_id',uid).order('created_at').limit(1000)]);if(g!==generation)return;const v=check(b)||{};data={investments:Number(v.investments||0),savings:Number(v.savings||0),debt:Number(v.debt||0),goals:check(go).map(x=>({id:x.id,name:x.goal_name,target:Number(x.target_amount),current:Number(x.current_amount)})),contributions:check(c).map(x=>({id:x.id,date:x.contribution_date,amount:Number(x.amount)}))};paint();ready=true;status('Signed in. Test data loaded.');visibility();}catch(e){if(g===generation)status('Could not load account: '+e.message);}}
+async function mutate(fn){if(!ready||busy||!user)return;busy=true;const uid=user.id,g=generation;try{await fn(uid);if(g===generation){await loadCloud();$('saveStatus').textContent=ready?'Saved to your account.':'Saved, but refresh failed.';}}catch(e){if(g===generation)status('Save failed: '+e.message);}finally{busy=false;}}
+async function authAction(fn){if(!db||busy)return;busy=true;try{await fn();}catch(e){status(e.message);}finally{busy=false;}}
+$('authForm').onsubmit=e=>{e.preventDefault();authAction(async()=>{check(await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value}));$('password').value='';});};
+$('signup').onclick=()=>authAction(async()=>{if(!$('authForm').reportValidity()||$('password').value.length<12)throw Error('Enter an email and password of at least 12 characters.');const r=check(await db.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{emailRedirectTo:site}}));$('password').value='';if(!r.session)status('Check your email for confirmation.');});
+$('reset').onclick=()=>authAction(async()=>{if(!$('email').reportValidity())return;check(await db.auth.resetPasswordForEmail($('email').value.trim(),{redirectTo:site}));status('If eligible, a reset email will be sent.');});
+$('recovery').onsubmit=e=>{e.preventDefault();authAction(async()=>{check(await db.auth.updateUser({password:$('newPassword').value}));$('newPassword').value='';recovering=false;await loadCloud();});};
+$('logout').onclick=()=>authAction(async()=>{check(await db.auth.signOut());});
+$('reloadCloud').onclick=()=>{if(!busy)loadCloud();};
 function money(n){
 return new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
 }
@@ -250,17 +252,7 @@ throw new Error('Invalid input');
 return n;
 }
 
-function updateDashboard(){
-const investments=read('investments');
-const savings=read('savings');
-const debt=read('debt');
-Object.assign(data,{investments,savings,debt});
-$('netWorth').textContent=money(investments+savings-debt);
-$('investmentDisplay').textContent=money(investments);
-$('savingsDisplay').textContent=money(savings);
-save();
-}
-
+function updateDashboard(){const investments=read('investments'),savings=read('savings'),debt=read('debt');mutate(async uid=>check(await db.from('financial_balances').upsert({user_id:uid,investments,savings,debt,updated_at:new Date().toISOString()})));}
 let chartValues=[];
 let chartPaid=[];
 
@@ -333,10 +325,7 @@ function addGoal(){
 const name=$('goalName').value.trim();
 if(!name){alert('Enter a goal name.');return;}
 if(data.goals.length>=50){alert('Maximum 50 goals.');return;}
-data.goals.push({name,target:read('goalTarget'),current:read('goalCurrent')});
-$('goalName').value='';
-save();
-renderGoals();
+const target=read('goalTarget'),current=read('goalCurrent');mutate(async uid=>{check(await db.from('savings_goals').insert({user_id:uid,goal_name:name,target_amount:target,current_amount:current}));$('goalName').value='';});
 }
 
 function renderGoals(){
@@ -367,6 +356,7 @@ info.textContent=pct.toFixed(2)+'% of '+money(g.target)+' | '+money(Math.max(0,g
 const input=document.createElement('input');
 input.type='number';
 input.min='0';
+input.step='0.01';
 input.max='1000000000';
 input.value=g.current;
 input.setAttribute('aria-label','Current progress for '+g.name);
@@ -374,18 +364,14 @@ const update=document.createElement('button');
 update.textContent='Update Progress';
 update.onclick=()=>{
 if(input.value===''||!input.checkValidity()||!Number.isFinite(Number(input.value)))return alert('Enter valid progress.');
-g.current=Number(input.value);
-save();
-renderGoals();
+const current=Number(input.value);mutate(async uid=>check(await db.from('savings_goals').update({current_amount:current}).eq('id',g.id).eq('user_id',uid)));
 };
 const remove=document.createElement('button');
 remove.className='danger';
 remove.textContent='Remove Goal';
 remove.onclick=()=>{
 if(confirm('Remove this goal?')){
-data.goals.splice(i,1);
-save();
-renderGoals();
+mutate(async uid=>check(await db.from('savings_goals').delete().eq('id',g.id).eq('user_id',uid)));
 }
 };
 card.append(title,amount,progress,info,input,update,document.createTextNode(' '),remove);
@@ -397,10 +383,7 @@ function addContribution(){
 const date=$('contributionDate').value;
 if(!date){alert('Select a date.');return;}
 if(data.contributions.length>=1000){alert('Maximum 1,000 records.');return;}
-data.contributions.push({date,amount:read('contributionAmount')});
-$('contributionAmount').value='';
-save();
-renderContributions();
+const amount=read('contributionAmount');mutate(async uid=>{check(await db.from('contributions').insert({user_id:uid,contribution_date:date,amount}));$('contributionAmount').value='';});
 }
 
 function renderContributions(){
@@ -422,9 +405,7 @@ remove.className='danger';
 remove.textContent='Remove';
 remove.onclick=()=>{
 if(confirm('Remove this contribution?')){
-data.contributions.splice(c.i,1);
-save();
-renderContributions();
+mutate(async uid=>check(await db.from('contributions').delete().eq('id',c.id).eq('user_id',uid)));
 }
 };
 row.append(text,remove);
@@ -454,21 +435,11 @@ date.setMonth(date.getMonth()+months);
 $('freedomDate').textContent='Estimated target date: '+date.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
 }
 
-function clearData(){
-if(confirm('Delete all saved PoundPurpose data from this browser?')){
-data=defaults();
-try{localStorage.removeItem(key);}catch(e){}
-loadDashboard();
-renderGoals();
-renderContributions();
-}
-}
-
 function loadDashboard(){
 $('investments').value=data.investments;
 $('savings').value=data.savings;
 $('debt').value=data.debt;
-updateDashboard();
+$('netWorth').textContent=money(data.investments+data.savings-data.debt);$('investmentDisplay').textContent=money(data.investments);$('savingsDisplay').textContent=money(data.savings);
 }
 
 const today=new Date();
@@ -480,6 +451,9 @@ renderGoals();
 renderContributions();
 calculateFreedom();
 window.addEventListener('resize',drawChart);
+visibility();
+if(db){db.auth.onAuthStateChange((event,session)=>{const next=session?.user||null;if(event==='PASSWORD_RECOVERY')recovering=true;if(event==='SIGNED_OUT')recovering=false;if(next?.id!==user?.id||event==='INITIAL_SESSION'||event==='PASSWORD_RECOVERY'||event==='SIGNED_OUT'){user=next;ready=false;data=defaults();generation++;paint();visibility();setTimeout(()=>{if(recovering){status('Choose a new password.');visibility();}else if(user){loadCloud();}else{status('Sign in or create a test account.');}},0);}});}else{status('Authentication library unavailable. Reload to retry.');}
+
 </script>
 </body>
 </html>
