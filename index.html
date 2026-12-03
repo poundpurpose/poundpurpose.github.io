@@ -35,6 +35,8 @@ canvas{width:100%;height:240px;display:block;margin-top:24px}
 .entry{padding:14px 0;border-bottom:1px solid #263749;overflow-wrap:anywhere}
 footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font-size:13px;line-height:1.8}
 [hidden]{display:none!important} button:disabled{opacity:.5;cursor:wait}
+
+:root{color-scheme:dark}body{background:#0a1422}header{position:fixed;inset:0 auto 0 0;width:244px;padding:30px 20px;overflow:auto;background:#101d2e;z-index:5}.logo{font-size:24px}nav{display:flex;flex-direction:column;gap:5px;margin-top:34px}nav a{padding:13px 15px;border-radius:9px;font-weight:600}nav a:hover,nav a[aria-current="page"]{background:#173b39;color:#6ee7b7}main,footer{margin-left:244px}main{min-height:85vh;padding:24px 28px}section{padding:22px 0;max-width:1180px}section>h2{font-size:30px;letter-spacing:-.7px}.hero{border:1px solid #29483f;border-radius:20px;text-align:left;padding:56px 34px;margin:22px auto;max-width:1180px}.hero h1{font-size:clamp(32px,5vw,54px)}.card{background:#142337;border-color:#293a4e;box-shadow:0 8px 24px #0002}.grid .card{margin-bottom:0}.grid{margin-bottom:20px}.amount{font-size:clamp(23px,3vw,34px)}.eyebrow{font-size:11px;letter-spacing:1.7px;color:#94a3b8;text-transform:uppercase;margin-top:30px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #263749;padding:0 0 16px;color:#a4b5c8;font-size:13px}.topline a{color:#6ee7b7}.page[ data-inactive ]{display:none!important}#notice{padding:14px;border:1px solid #34465a;border-radius:10px;margin-top:16px;color:#cbd5e1}#account .card{max-width:650px}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6ee7b7;outline-offset:3px}footer{padding:24px} @media(max-width:760px){header{position:sticky;top:0;width:auto;padding:15px;max-height:none}header .muted,.eyebrow{display:none}nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;margin-top:12px;gap:4px}nav a{white-space:nowrap;padding:10px 12px}main,footer{margin-left:0}main{padding:14px 16px}.hero{padding:32px 22px}section>h2{font-size:25px}.topline{font-size:12px}}
 </style>
 </head>
 <body>
@@ -42,7 +44,7 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <header>
 <div class="logo">£ PoundPurpose</div>
 <div class="muted">Your money. Your future.</div>
-<nav>
+<div class="eyebrow">Workspace</div><nav aria-label="Main navigation">
 <a href="#home">Home</a>
 <a href="#account">Account</a>
 <a href="#dashboard">Dashboard</a>
@@ -51,8 +53,10 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <a href="#tracker">Tracker</a>
 <a href="#freedom">Freedom</a>
 <a href="#marketplace">Marketplace</a>
+<a href="#membership">Membership</a>
 </nav>
 </header>
+<main><div class="topline"><span id="pageTitle">Overview</span><a href="#account" id="accountLink">Account</a></div><div id="notice" role="status" hidden></div>
 
 <div class="hero" id="home">
 <div class="badge">YOUR FINANCIAL JOURNEY</div>
@@ -78,6 +82,7 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <h3>Savings</h3>
 <div class="amount" id="savingsDisplay">£0</div>
 </div>
+<div class="card"><h3>Outstanding debt</h3><div class="amount" id="debtDisplay">£0</div></div>
 </div>
 <div class="card">
 <label for="investments">Investments (£)</label>
@@ -195,7 +200,7 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 </div>
 </section>
 
-<section>
+<section id="membership">
 <div class="card">
 <div class="badge">FUTURE MEMBERSHIP</div>
 <h2>PoundPurpose Premium</h2>
@@ -209,10 +214,11 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 </div>
 </section>
 
+</main>
 <footer>
 <strong>PoundPurpose</strong><br>
 Build Wealth. Live Free.<br><br>
-Prototype Version 3.0<br>
+Prototype Version 4.0<br>
 Educational tools only. Not financial advice.<br>
 Test accounts only. No live payments.<br>
 © 2026 PoundPurpose
@@ -225,8 +231,8 @@ const defaults=()=>({investments:0,savings:0,debt:0,goals:[],contributions:[]});
 let data=defaults(), user=null, busy=false, ready=false, recovering=false, generation=0;
 const db=window.supabase?.createClient('https://hgtydkyesyschamnflzj.supabase.co','sb_publishable_GnSiXVy5zVvlCSctVGbYHg_ZA15FTFf');
 const site='https://poundpurpose.github.io/';
-const status=t=>$('authStatus').textContent=t;
-function visibility(){for(const id of ['dashboard','goals','tracker']) $(id).hidden=!ready||recovering; $('authForm').hidden=!!user||recovering; $('logout').hidden=!user; $('reloadCloud').hidden=!user||recovering; $('recovery').hidden=!recovering;}
+const status=t=>{$('authStatus').textContent=t; if(/failed|could not|unavailable/i.test(t)){ $('notice').textContent=t; $('notice').hidden=false;}else{$('notice').hidden=true;}};
+function visibility(){for(const id of ['dashboard','goals','tracker']) $(id).hidden=!ready||recovering; $('authForm').hidden=!!user||recovering; $('logout').hidden=!user; $('reloadCloud').hidden=!user||recovering; $('recovery').hidden=!recovering;route();}
 function check(r){if(r.error)throw r.error;return r.data;}
 function paint(){loadDashboard();renderGoals();renderContributions();}
 async function loadCloud(){const g=++generation;ready=false;data=defaults();paint();visibility();if(!user||recovering)return;const uid=user.id;try{const [b,go,c]=await Promise.all([db.from('financial_balances').select('*').eq('user_id',uid).maybeSingle(),db.from('savings_goals').select('*').eq('user_id',uid).order('created_at').limit(50),db.from('contributions').select('*').eq('user_id',uid).order('created_at').limit(1000)]);if(g!==generation)return;const v=check(b)||{};data={investments:Number(v.investments||0),savings:Number(v.savings||0),debt:Number(v.debt||0),goals:check(go).map(x=>({id:x.id,name:x.goal_name,target:Number(x.target_amount),current:Number(x.current_amount)})),contributions:check(c).map(x=>({id:x.id,date:x.contribution_date,amount:Number(x.amount)}))};paint();ready=true;status('Signed in. Test data loaded.');visibility();}catch(e){if(g===generation)status('Could not load account: '+e.message);}}
@@ -439,9 +445,13 @@ function loadDashboard(){
 $('investments').value=data.investments;
 $('savings').value=data.savings;
 $('debt').value=data.debt;
-$('netWorth').textContent=money(data.investments+data.savings-data.debt);$('investmentDisplay').textContent=money(data.investments);$('savingsDisplay').textContent=money(data.savings);
+$('netWorth').textContent=money(data.investments+data.savings-data.debt);$('investmentDisplay').textContent=money(data.investments);$('savingsDisplay').textContent=money(data.savings);$('debtDisplay').textContent=money(data.debt);
 }
 
+const pages=['home','account','dashboard','calculator','goals','tracker','freedom','marketplace','membership'];
+const titles=['Overview','Account settings','Wealth dashboard','Investment calculator','Financial goals','Contribution tracker','Financial freedom','Marketplace','Membership'];
+function route(){let id=location.hash.slice(1);if(!pages.includes(id))id=user&&ready?'dashboard':'home';if(recovering)id='account';if(['dashboard','goals','tracker'].includes(id)&&!ready)id='account';for(const p of pages){const el=$(p);el.classList.add('page');el.toggleAttribute('data-inactive',p!==id);}document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('pageTitle').textContent=titles[pages.indexOf(id)];$('accountLink').textContent=user?'Account settings':'Sign in / Register';if(id==='calculator')requestAnimationFrame(drawChart);}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});
 const today=new Date();
 $('contributionDate').value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
 
