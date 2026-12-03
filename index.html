@@ -37,6 +37,7 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 [hidden]{display:none!important} button:disabled{opacity:.5;cursor:wait}
 
 :root{color-scheme:dark}body{background:#0a1422}header{position:fixed;inset:0 auto 0 0;width:244px;padding:30px 20px;overflow:auto;background:#101d2e;z-index:5}.logo{font-size:24px}nav{display:flex;flex-direction:column;gap:5px;margin-top:34px}nav a{padding:13px 15px;border-radius:9px;font-weight:600}nav a:hover,nav a[aria-current="page"]{background:#173b39;color:#6ee7b7}main,footer{margin-left:244px}main{min-height:85vh;padding:24px 28px}section{padding:22px 0;max-width:1180px}section>h2{font-size:30px;letter-spacing:-.7px}.hero{border:1px solid #29483f;border-radius:20px;text-align:left;padding:56px 34px;margin:22px auto;max-width:1180px}.hero h1{font-size:clamp(32px,5vw,54px)}.card{background:#142337;border-color:#293a4e;box-shadow:0 8px 24px #0002}.grid .card{margin-bottom:0}.grid{margin-bottom:20px}.amount{font-size:clamp(23px,3vw,34px)}.eyebrow{font-size:11px;letter-spacing:1.7px;color:#94a3b8;text-transform:uppercase;margin-top:30px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #263749;padding:0 0 16px;color:#a4b5c8;font-size:13px}.topline a{color:#6ee7b7}.page[ data-inactive ]{display:none!important}#notice{padding:14px;border:1px solid #34465a;border-radius:10px;margin-top:16px;color:#cbd5e1}#account .card{max-width:650px}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6ee7b7;outline-offset:3px}footer{padding:24px} @media(max-width:760px){header{position:sticky;top:0;width:auto;padding:15px;max-height:none}header .muted,.eyebrow{display:none}nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;margin-top:12px;gap:4px}nav a{white-space:nowrap;padding:10px 12px}main,footer{margin-left:0}main{padding:14px 16px}.hero{padding:32px 22px}section>h2{font-size:25px}.topline{font-size:12px}}
+textarea,select{width:100%;padding:14px;border:1px solid #34465a;border-radius:8px;background:#081321;color:white;font:inherit}textarea{min-height:100px;resize:vertical}.listing-description{white-space:pre-wrap;overflow-wrap:anywhere}.grid h3{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -53,6 +54,8 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <a href="#tracker">Tracker</a>
 <a href="#freedom">Freedom</a>
 <a href="#marketplace">Marketplace</a>
+<a href="#seller">Seller studio</a>
+<a href="#admin" id="adminNav" hidden>Administration</a>
 <a href="#membership">Membership</a>
 </nav>
 </header>
@@ -167,39 +170,11 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 </section>
 
 <section id="marketplace">
-<div class="badge">MARKETPLACE PREVIEW</div>
-<h2>Discover Financial Products</h2>
-<p class="muted">Explore our proposed collection of digital tools.</p>
-<div class="grid">
-<div class="card">
-<div class="product-icon">📒</div>
-<h2>Ultimate Money Planner</h2>
-<p class="muted">Budgeting, savings, debt and investment planning.</p>
-<div class="price">£4.99</div>
-<p class="muted">Coming soon</p>
-</div>
-<div class="card">
-<div class="product-icon">📈</div>
-<h2>Investment Tracker</h2>
-<p class="muted">Organise and monitor your investment journey.</p>
-<div class="price">£3.99</div>
-<p class="muted">Coming soon</p>
-</div>
-<div class="card">
-<div class="product-icon">🎯</div>
-<h2>Financial Freedom Planner</h2>
-<p class="muted">Plan your long-term financial milestones.</p>
-<div class="price">£7.99</div>
-<p class="muted">Coming soon</p>
-</div>
-</div>
-<div class="card">
-<h2>Become a Creator</h2>
-<p class="muted">Our future marketplace will connect independent digital creators with customers.</p>
-<p>Seller registration coming soon.</p>
-</div>
+<div class="badge">TEST MARKETPLACE</div><h2>Discover digital products</h2><p class="muted">Approved listings only. No purchases or downloads yet.</p>
+<div class="card"><label for="marketSearch">Search products</label><input id="marketSearch" type="search" placeholder="Search title or description"><label for="marketCategory">Category</label><select id="marketCategory"><option value="">All categories</option><option>Budgeting</option><option>Investing</option><option>Savings</option><option>Other</option></select><button id="marketRefresh" class="secondary">Refresh listings</button></div><p id="marketStatus" role="status"></p><div id="marketList" class="grid"></div><a class="button secondary" href="#seller">Become a seller</a>
 </section>
-
+<section id="seller"><h2>Seller studio</h2><p class="muted">Test listings only. All submissions require approval.</p><p id="sellerStatus" role="status"></p><div id="sellerBody" hidden><form id="shopForm" class="card"><h3>Your shop</h3><label for="shopName">Shop name</label><input id="shopName" required minlength="2" maxlength="80"><label for="shopDescription">Description</label><textarea id="shopDescription" maxlength="1000"></textarea><button>Save shop</button></form><form id="productForm" class="card" hidden><h3>Submit a product</h3><label for="productTitle">Title</label><input id="productTitle" required minlength="2" maxlength="150"><label for="productDescription">Description</label><textarea id="productDescription" required maxlength="4000"></textarea><label for="productCategory">Category</label><select id="productCategory"><option>Budgeting</option><option>Investing</option><option>Savings</option><option>Other</option></select><label for="productPrice">Price (£)</label><input id="productPrice" type="number" min="0" max="99999999.99" step="0.01" required><button>Submit for review</button></form><h3>Your listings</h3><div id="sellerList" class="grid"></div></div></section>
+<section id="admin"><h2>Marketplace administration</h2><p id="adminStatus" role="status"></p><div id="adminBody" hidden><p class="muted">Review test listings. Approval makes a listing publicly visible.</p><button id="adminRefresh" class="secondary">Refresh queue</button><div id="adminList" class="grid"></div></div></section>
 <section id="membership">
 <div class="card">
 <div class="badge">FUTURE MEMBERSHIP</div>
@@ -218,7 +193,7 @@ footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font
 <footer>
 <strong>PoundPurpose</strong><br>
 Build Wealth. Live Free.<br><br>
-Prototype Version 4.0<br>
+Prototype Version 5.0<br>
 Educational tools only. Not financial advice.<br>
 Test accounts only. No live payments.<br>
 © 2026 PoundPurpose
@@ -448,10 +423,20 @@ $('debt').value=data.debt;
 $('netWorth').textContent=money(data.investments+data.savings-data.debt);$('investmentDisplay').textContent=money(data.investments);$('savingsDisplay').textContent=money(data.savings);$('debtDisplay').textContent=money(data.debt);
 }
 
-const pages=['home','account','dashboard','calculator','goals','tracker','freedom','marketplace','membership'];
-const titles=['Overview','Account settings','Wealth dashboard','Investment calculator','Financial goals','Contribution tracker','Financial freedom','Marketplace','Membership'];
-function route(){let id=location.hash.slice(1);if(!pages.includes(id))id=user&&ready?'dashboard':'home';if(recovering)id='account';if(['dashboard','goals','tracker'].includes(id)&&!ready)id='account';for(const p of pages){const el=$(p);el.classList.add('page');el.toggleAttribute('data-inactive',p!==id);}document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('pageTitle').textContent=titles[pages.indexOf(id)];$('accountLink').textContent=user?'Account settings':'Sign in / Register';if(id==='calculator')requestAnimationFrame(drawChart);}
+const pages=['home','account','dashboard','calculator','goals','tracker','freedom','marketplace','seller','admin','membership'];
+const titles=['Overview','Account settings','Wealth dashboard','Investment calculator','Financial goals','Contribution tracker','Financial freedom','Marketplace','Seller studio','Administration','Membership'];
+function route(){let id=location.hash.slice(1);if(!pages.includes(id))id=user&&ready?'dashboard':'home';if(recovering)id='account';if(['dashboard','goals','tracker'].includes(id)&&!ready)id='account';for(const p of pages){const el=$(p);el.classList.add('page');el.toggleAttribute('data-inactive',p!==id);}document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('pageTitle').textContent=titles[pages.indexOf(id)];$('accountLink').textContent=user?'Account settings':'Sign in / Register';if(id==='calculator')requestAnimationFrame(drawChart);if(['marketplace','seller','admin'].includes(id))setTimeout(()=>refreshMarket(id),0);}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});
+let marketEpoch=0, marketRows=[], marketBusy=false;
+function clearMarket(){marketEpoch++;marketRows=[];for(const id of ['marketList','sellerList','adminList']) $(id).replaceChildren();for(const id of ['sellerBody','adminBody','adminNav','productForm']) $(id).hidden=true;for(const id of ['shopForm','productForm']) $(id).reset();$('sellerStatus').textContent='Sign in to manage a shop.';$('adminStatus').textContent='Administrator access required.';}
+function listing(row,mode){const el=document.createElement('article');el.className='card';const add=(tag,value,cls)=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;el.append(n);};add('div',row.category,'badge');add('h3',row.title);add('p',row.description,'listing-description');add('div',money(Number(row.price)),'price');if(mode!=='public')add('p','Status: '+row.status,'muted');if(mode==='admin'){for(const next of ['approved','rejected']){if(row.status===next)continue;const btn=document.createElement('button');btn.textContent=next==='approved'?'Approve':'Reject';btn.className=next==='rejected'?'danger':'';btn.onclick=()=>marketWrite('admin',async()=>check(await db.from('marketplace_products').update({status:next}).eq('id',row.id).select('id').single()));el.append(btn,document.createTextNode(' '));}}return el;}
+function renderMarket(){const q=$('marketSearch').value.toLowerCase().trim(),cat=$('marketCategory').value;const rows=marketRows.filter(r=>(!cat||r.category===cat)&&(!q||(r.title+' '+r.description).toLowerCase().includes(q)));$('marketList').replaceChildren(...rows.map(r=>listing(r,'public')));$('marketStatus').textContent=rows.length?rows.length+' approved listing(s) shown.':'No matching approved products yet.';}
+async function refreshMarket(view){const epoch=++marketEpoch,uid=user?.id;const valid=()=>epoch===marketEpoch&&uid===user?.id;const msg=view==='marketplace'?'marketStatus':view+'Status';$(msg).textContent='Loading…';try{if(!db)throw Error('Connection unavailable');if(view==='marketplace'){const rows=check(await db.from('marketplace_products').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(100));if(valid()){marketRows=rows;renderMarket();}return;}if(!uid||recovering){$(msg).textContent='Sign in first.';return;}if(view==='seller'){const [s,r]=await Promise.all([db.from('seller_profiles').select('*').eq('user_id',uid).maybeSingle(),db.from('marketplace_products').select('*').eq('seller_id',uid).order('created_at',{ascending:false}).limit(100)]);if(!valid())return;const shop=check(s);const rows=check(r);$('shopName').value=shop?.shop_name||'';$('shopDescription').value=shop?.description||'';$('sellerBody').hidden=false;$('productForm').hidden=!shop;$('sellerList').replaceChildren(...rows.map(r=>listing(r,'seller')));$(msg).textContent=shop?'Shop ready.':'Create your shop first.';}else{const admin=check(await db.from('marketplace_admins').select('user_id').eq('user_id',uid).maybeSingle());if(!valid())return;if(!admin){$('adminBody').hidden=true;$(msg).textContent='Administrator access required.';return;}const rows=check(await db.from('marketplace_products').select('*').order('created_at',{ascending:false}).limit(100));if(!valid())return;$('adminBody').hidden=false;$('adminList').replaceChildren(...rows.map(r=>listing(r,'admin')));$(msg).textContent=rows.length+' listing(s) in review queue.';}}catch(e){if(valid())$(msg).textContent='Could not load: '+e.message;}}
+async function discoverAdmin(){const uid=user?.id;if(!uid||recovering||!db)return;try{const r=check(await db.from('marketplace_admins').select('user_id').eq('user_id',uid).maybeSingle());if(user?.id===uid&&!recovering)$('adminNav').hidden=!r;}catch(e){/* access remains hidden */}}
+async function marketWrite(view,fn){if(marketBusy||!user||recovering)return;marketBusy=true;const uid=user.id;const buttons=Array.from($(view).querySelectorAll('button'));buttons.forEach(b=>b.disabled=true);try{await fn(uid);if(user?.id===uid)await refreshMarket(view);}catch(e){if(user?.id===uid)$(view+'Status').textContent='Save failed: '+e.message;}finally{marketBusy=false;buttons.forEach(b=>b.disabled=false);}}
+$('shopForm').onsubmit=e=>{e.preventDefault();marketWrite('seller',async uid=>check(await db.from('seller_profiles').upsert({user_id:uid,shop_name:$('shopName').value.trim(),description:$('shopDescription').value.trim()})));};
+$('productForm').onsubmit=e=>{e.preventDefault();marketWrite('seller',async uid=>{check(await db.from('marketplace_products').insert({seller_id:uid,title:$('productTitle').value.trim(),description:$('productDescription').value.trim(),category:$('productCategory').value,price:Number($('productPrice').value)}));if(user?.id===uid)$('productForm').reset();});};
+$('marketSearch').oninput=renderMarket;$('marketCategory').onchange=renderMarket;$('marketRefresh').onclick=()=>refreshMarket('marketplace');$('adminRefresh').onclick=()=>refreshMarket('admin');
 const today=new Date();
 $('contributionDate').value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
 
@@ -462,7 +447,7 @@ renderContributions();
 calculateFreedom();
 window.addEventListener('resize',drawChart);
 visibility();
-if(db){db.auth.onAuthStateChange((event,session)=>{const next=session?.user||null;if(event==='PASSWORD_RECOVERY')recovering=true;if(event==='SIGNED_OUT')recovering=false;if(next?.id!==user?.id||event==='INITIAL_SESSION'||event==='PASSWORD_RECOVERY'||event==='SIGNED_OUT'){user=next;ready=false;data=defaults();generation++;paint();visibility();setTimeout(()=>{if(recovering){status('Choose a new password.');visibility();}else if(user){loadCloud();}else{status('Sign in or create a test account.');}},0);}});}else{status('Authentication library unavailable. Reload to retry.');}
+if(db){db.auth.onAuthStateChange((event,session)=>{const next=session?.user||null;if(event==='PASSWORD_RECOVERY')recovering=true;if(event==='SIGNED_OUT')recovering=false;if(next?.id!==user?.id||event==='INITIAL_SESSION'||event==='PASSWORD_RECOVERY'||event==='SIGNED_OUT'){clearMarket();user=next;ready=false;data=defaults();generation++;paint();visibility();setTimeout(()=>{if(recovering){status('Choose a new password.');visibility();}else if(user){discoverAdmin();loadCloud();}else{status('Sign in or create a test account.');}},0);}});}else{status('Authentication library unavailable. Reload to retry.');}
 
 </script>
 </body>
