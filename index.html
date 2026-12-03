@@ -1,661 +1,485 @@
 <!DOCTYPE html>
-
 <html lang="en-GB">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>PoundPurpose | Build Wealth. Live Free.</title>
-
+<title>PoundPurpose | Your Financial Future</title>
 <style>
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
-body{
-
-margin:0;
-
-font-family:Arial,sans-serif;
-
-background:#081321;
-
-color:#ffffff;
-
-}
-
-header{
-
-padding:24px;
-
-background:#101f30;
-
-border-bottom:1px solid #263749;
-
-}
-
-.logo{
-
-font-size:27px;
-
-font-weight:bold;
-
-color:#34d399;
-
-}
-
-nav{
-
-display:flex;
-
-flex-wrap:wrap;
-
-gap:18px;
-
-margin-top:20px;
-
-}
-
-nav a{
-
-color:#cbd5e1;
-
-text-decoration:none;
-
-font-size:14px;
-
-}
-
-.hero{
-
-padding:65px 22px;
-
-text-align:center;
-
-background:linear-gradient(135deg,#101f30,#103c35);
-
-}
-
-.hero h1{
-
-font-size:42px;
-
-margin:15px 0;
-
-}
-
-.hero p{
-
-color:#b8c9d8;
-
-line-height:1.7;
-
-}
-
-.badge{
-
-color:#34d399;
-
-font-size:12px;
-
-letter-spacing:2px;
-
-}
-
-button,.button{
-
-display:inline-block;
-
-background:#34d399;
-
-color:#081321;
-
-padding:15px 24px;
-
-border:0;
-
-border-radius:10px;
-
-font-weight:bold;
-
-font-size:16px;
-
-text-decoration:none;
-
-cursor:pointer;
-
-}
-
-section{
-
-padding:30px 20px;
-
-max-width:1100px;
-
-margin:auto;
-
-}
-
-.grid{
-
-display:grid;
-
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-
-gap:16px;
-
-}
-
-.card{
-
-background:#122235;
-
-border:1px solid #263749;
-
-border-radius:16px;
-
-padding:22px;
-
-margin-bottom:15px;
-
-}
-
-.card h3{
-
-color:#cbd5e1;
-
-font-size:16px;
-
-}
-
-.amount{
-
-font-size:30px;
-
-color:#34d399;
-
-font-weight:bold;
-
-overflow-wrap:anywhere;
-
-}
-
-label{
-
-display:block;
-
-margin-top:16px;
-
-margin-bottom:8px;
-
-color:#cbd5e1;
-
-}
-
-input{
-
-width:100%;
-
-padding:14px;
-
-border:1px solid #34465a;
-
-border-radius:8px;
-
-background:#081321;
-
-color:white;
-
-font-size:16px;
-
-}
-
-.muted{
-
-color:#a4b5c8;
-
-font-size:14px;
-
-line-height:1.6;
-
-}
-
-.progress{
-
-height:14px;
-
-background:#263749;
-
-border-radius:20px;
-
-overflow:hidden;
-
-margin:20px 0;
-
-}
-
-#progressBar{
-
-height:100%;
-
-width:0%;
-
-background:#34d399;
-
-transition:width .3s;
-
-}
-
-.price{
-
-color:#34d399;
-
-font-size:24px;
-
-font-weight:bold;
-
-}
-
-footer{
-
-text-align:center;
-
-padding:35px 20px;
-
-background:#101f30;
-
-color:#94a3b8;
-
-font-size:13px;
-
-line-height:1.7;
-
-}
-
+body{margin:0;background:#081321;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:22px;background:#101f30;border-bottom:1px solid #263749}
+.logo{font-size:27px;font-weight:800;color:#34d399}
+nav{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+nav a{color:#cbd5e1;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:65px 22px;background:linear-gradient(135deg,#101f30,#103c35)}
+.hero h1{font-size:42px;margin:18px 0}
+.hero p{color:#b8c9d8;line-height:1.7}
+.badge{color:#34d399;font-size:12px;letter-spacing:2px}
+section{padding:30px 20px;max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
+.card{background:#122235;border:1px solid #263749;border-radius:16px;padding:22px;margin-bottom:16px;min-width:0}
+.card h3{font-size:16px;color:#cbd5e1}
+.amount{font-size:30px;font-weight:bold;color:#34d399;overflow-wrap:anywhere}
+label{display:block;margin:16px 0 8px;color:#cbd5e1}
+input{width:100%;padding:14px;border:1px solid #34465a;border-radius:8px;background:#081321;color:white;font-size:16px}
+button,.button{display:inline-block;background:#34d399;color:#081321;padding:14px 20px;border:0;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;text-decoration:none;margin-top:16px}
+.secondary{background:#263749;color:white}
+.danger{background:#482a35;color:#fecaca}
+.muted{color:#a4b5c8;font-size:14px;line-height:1.6}
+.progress{height:12px;background:#263749;border-radius:20px;overflow:hidden;margin:18px 0}
+.fill{height:100%;background:#34d399}
+canvas{width:100%;height:240px;display:block;margin-top:24px}
+.price{font-size:25px;color:#34d399;font-weight:bold}
+.product-icon{background:#103c35;border-radius:12px;padding:28px;text-align:center;font-size:40px}
+.entry{padding:14px 0;border-bottom:1px solid #263749;overflow-wrap:anywhere}
+footer{text-align:center;padding:35px 20px;background:#101f30;color:#94a3b8;font-size:13px;line-height:1.8}
 </style>
-
 </head>
-
 <body>
 
 <header>
-
 <div class="logo">£ PoundPurpose</div>
-
+<div class="muted">Your money. Your future.</div>
 <nav>
-
 <a href="#home">Home</a>
-
 <a href="#dashboard">Dashboard</a>
-
-<a href="#calculator">Calculator</a>
-
+<a href="#calculator">Invest</a>
 <a href="#goals">Goals</a>
-
+<a href="#tracker">Tracker</a>
+<a href="#freedom">Freedom</a>
 <a href="#marketplace">Marketplace</a>
-
 </nav>
-
 </header>
 
 <div class="hero" id="home">
-
-<div class="badge">YOUR FINANCIAL FUTURE</div>
-
+<div class="badge">YOUR FINANCIAL JOURNEY</div>
 <h1>Build Wealth.<br>Live Free.</h1>
-
-<p>Take control of your money, track your progress and build your financial future with PoundPurpose.</p>
-
-<a class="button" href="#dashboard">Get Started</a>
-
+<p>One platform to manage your money, track your ambitions and plan your financial future.</p>
+<a class="button" href="#dashboard">My Dashboard</a>
 </div>
 
 <section id="dashboard">
-
 <h2>Your Wealth Dashboard</h2>
-
-<p class="muted">Enter example balances to explore your financial position.</p>
-
+<p class="muted">Your example balances are saved locally in this browser.</p>
 <div class="grid">
-
 <div class="card">
-
-<h3>Total Net Worth</h3>
-
-<div class="amount" id="netWorth">£0.00</div>
-
+<h3>Net Worth</h3>
+<div class="amount" id="netWorth">£0</div>
 </div>
-
 <div class="card">
-
 <h3>Investments</h3>
-
-<div class="amount" id="investmentDisplay">£0.00</div>
-
+<div class="amount" id="investmentDisplay">£0</div>
 </div>
-
 <div class="card">
-
 <h3>Savings</h3>
-
-<div class="amount" id="savingsDisplay">£0.00</div>
-
+<div class="amount" id="savingsDisplay">£0</div>
 </div>
-
 </div>
-
 <div class="card">
-
-<label>Investment balance (£)</label>
-
+<label for="investments">Investments (£)</label>
 <input id="investments" type="number" min="0" max="1000000000" value="0">
-
-<label>Savings balance (£)</label>
-
+<label for="savings">Savings (£)</label>
 <input id="savings" type="number" min="0" max="1000000000" value="0">
-
-<label>Outstanding debt (£)</label>
-
+<label for="debt">Outstanding debt (£)</label>
 <input id="debt" type="number" min="0" max="1000000000" value="0">
-
-<br><br>
-
-<button onclick="updateDashboard()">Update Dashboard</button>
-
+<button onclick="updateDashboard()">Save Dashboard</button>
+<p class="muted" id="saveStatus"></p>
 </div>
-
 </section>
 
 <section id="calculator">
-
 <h2>Investment Growth Calculator</h2>
-
 <div class="card">
-
-<label>Starting investment (£)</label>
-
+<label for="initial">Starting investment (£)</label>
 <input id="initial" type="number" min="0" max="1000000000" value="1000">
-
-<label>Monthly contribution (£)</label>
-
+<label for="monthly">Monthly contribution (£)</label>
 <input id="monthly" type="number" min="0" max="1000000" value="500">
-
-<label>Estimated annual return (%)</label>
-
+<label for="rate">Annual return (%)</label>
 <input id="rate" type="number" min="-99" max="100" step="0.1" value="7">
-
-<label>Investment duration (years)</label>
-
+<label for="years">Duration (years)</label>
 <input id="years" type="number" min="1" max="70" value="10">
-
-<br><br>
-
 <button onclick="calculate()">Calculate Growth</button>
-
-<h3>Projected investment value</h3>
-
-<div class="amount" id="result">£0.00</div>
-
+<h3>Projected portfolio</h3>
+<div class="amount" id="result">£0</div>
 <p id="contributions" class="muted"></p>
-
 <p id="profit" class="muted"></p>
-
-<p class="muted">Illustrative projections only. Investment returns are not guaranteed. Excludes fees, tax and inflation.</p>
-
+<canvas id="growthChart" role="img" aria-label="Projected investment growth chart"></canvas>
+<p class="muted">Green: projected value. Gold: contributions.</p>
+<p class="muted">Illustrative projections only. Returns are not guaranteed. Excludes fees, taxes and inflation.</p>
 </div>
-
 </section>
 
 <section id="goals">
-
-<h2>Financial Milestones</h2>
-
+<h2>My Financial Goals</h2>
 <div class="card">
-
-<label>Your financial target (£)</label>
-
-<input id="target" type="number" min="1" max="1000000000" value="100000">
-
-<label>Current progress (£)</label>
-
-<input id="current" type="number" min="0" max="1000000000" value="1000">
-
-<br><br>
-
-<button onclick="updateGoal()">Update Progress</button>
-
-<div class="progress">
-
-<div id="progressBar"></div>
-
+<label for="goalName">Goal name</label>
+<input id="goalName" maxlength="60" placeholder="e.g. First £100,000">
+<label for="goalTarget">Target (£)</label>
+<input id="goalTarget" type="number" min="1" max="1000000000" value="100000">
+<label for="goalCurrent">Current progress (£)</label>
+<input id="goalCurrent" type="number" min="0" max="1000000000" value="0">
+<button onclick="addGoal()">Add Financial Goal</button>
 </div>
+<div id="goalList"></div>
+</section>
 
-<div class="amount" id="percentage">0%</div>
-
-<p id="remaining" class="muted"></p>
-
+<section id="tracker">
+<h2>Contribution Tracker</h2>
+<div class="card">
+<h3>Total recorded contributions</h3>
+<div class="amount" id="totalContributions">£0</div>
+<label for="contributionDate">Date</label>
+<input id="contributionDate" type="date">
+<label for="contributionAmount">Contribution (£)</label>
+<input id="contributionAmount" type="number" min="0.01" max="1000000" step="0.01" placeholder="500">
+<button onclick="addContribution()">Record Contribution</button>
+<p class="muted">Records are separate from your dashboard balance.</p>
 </div>
+<div class="card" id="contributionList"></div>
+</section>
 
+<section id="freedom">
+<h2>Financial Freedom Calculator</h2>
+<div class="card">
+<label for="freedomStart">Current investments (£)</label>
+<input id="freedomStart" type="number" min="0" max="1000000000" value="1000">
+<label for="freedomTarget">Wealth target (£)</label>
+<input id="freedomTarget" type="number" min="1" max="1000000000" value="1000000">
+<label for="freedomMonthly">Monthly contribution (£)</label>
+<input id="freedomMonthly" type="number" min="0" max="1000000" value="500">
+<label for="freedomRate">Annual return (%)</label>
+<input id="freedomRate" type="number" min="-99" max="100" step="0.1" value="7">
+<button onclick="calculateFreedom()">Calculate Timeline</button>
+<h3>Estimated time to target</h3>
+<div class="amount" id="freedomResult">—</div>
+<p class="muted" id="freedomDate"></p>
+<p class="muted">This is a hypothetical wealth target, not a guarantee of retirement readiness.</p>
+</div>
 </section>
 
 <section id="marketplace">
-
-<h2>PoundPurpose Marketplace</h2>
-
-<p class="muted">Preview our future marketplace for financial tools and digital products. Example listings only.</p>
-
+<div class="badge">MARKETPLACE PREVIEW</div>
+<h2>Discover Financial Products</h2>
+<p class="muted">Explore our proposed collection of digital tools.</p>
 <div class="grid">
-
 <div class="card">
-
-<h3>Ultimate Money Planner</h3>
-
-<p class="muted">Manage your savings, investments, spending and financial goals.</p>
-
+<div class="product-icon">📒</div>
+<h2>Ultimate Money Planner</h2>
+<p class="muted">Budgeting, savings, debt and investment planning.</p>
 <div class="price">£4.99</div>
-
 <p class="muted">Coming soon</p>
-
 </div>
-
 <div class="card">
-
-<h3>Investment Tracker</h3>
-
-<p class="muted">Organise your investment portfolio and track your progress.</p>
-
+<div class="product-icon">📈</div>
+<h2>Investment Tracker</h2>
+<p class="muted">Organise and monitor your investment journey.</p>
 <div class="price">£3.99</div>
-
 <p class="muted">Coming soon</p>
-
 </div>
-
 <div class="card">
-
-<h3>Financial Freedom Planner</h3>
-
-<p class="muted">Create a roadmap towards your long-term financial goals.</p>
-
+<div class="product-icon">🎯</div>
+<h2>Financial Freedom Planner</h2>
+<p class="muted">Plan your long-term financial milestones.</p>
 <div class="price">£7.99</div>
-
 <p class="muted">Coming soon</p>
-
 </div>
-
 </div>
-
 <div class="card">
-
-<h2>Become a Seller</h2>
-
-<p class="muted">Our future marketplace will help independent creators reach customers with their own digital products.</p>
-
+<h2>Become a Creator</h2>
+<p class="muted">Our future marketplace will connect independent digital creators with customers.</p>
 <p>Seller registration coming soon.</p>
-
 </div>
-
 </section>
 
 <section>
-
 <div class="card">
-
-<div class="badge">COMING SOON</div>
-
+<div class="badge">FUTURE MEMBERSHIP</div>
 <h2>PoundPurpose Premium</h2>
-
-<p class="muted">Advanced financial tools, detailed tracking and exclusive resources.</p>
-
 <div class="price">£4.99 / month</div>
-
-<p class="muted">Proposed membership price. No subscriptions currently available.</p>
-
+<p class="muted">Proposed advanced analytics, exclusive resources and financial tracking tools. Not yet available.</p>
 </div>
-
+<div class="card">
+<h3>Privacy and local data</h3>
+<p class="muted">This prototype stores demonstration information in your browser. It is not encrypted or synchronised across devices. Do not enter confidential financial information.</p>
+<button class="danger" onclick="clearData()">Clear Saved Data</button>
+</div>
 </section>
 
 <footer>
-
 <strong>PoundPurpose</strong><br>
-
 Build Wealth. Live Free.<br><br>
-
-Prototype Version 1.0<br>
-
+Prototype Version 2.0<br>
 Educational tools only. Not financial advice.<br>
-
-No payments or customer accounts are currently available.<br>
-
-Entered balances are not permanently saved.<br><br>
-
+No live payments or customer accounts.<br>
 © 2026 PoundPurpose
-
 </footer>
 
 <script>
+const $=id=>document.getElementById(id);
+const key='poundpurpose_v2';
+const defaults=()=>({investments:0,savings:0,debt:0,goals:[],contributions:[]});
+let data=defaults();
+try{
+const saved=JSON.parse(localStorage.getItem(key));
+if(saved&&Array.isArray(saved.goals)&&Array.isArray(saved.contributions)){
+data={...defaults(),...saved};
+}
+}catch(e){}
 
-function money(value){
+function save(){
+try{
+localStorage.setItem(key,JSON.stringify(data));
+$('saveStatus').textContent='Saved on this device.';
+}catch(e){
+$('saveStatus').textContent='Browser storage unavailable.';
+}
+}
 
-return new Intl.NumberFormat('en-GB',{
-
-style:'currency',
-
-currency:'GBP'
-
-}).format(value);
-
+function money(n){
+return new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
 }
 
 function read(id){
-
-const input=document.getElementById(id);
-
-const value=Number(input.value);
-
-if(input.value===''||!Number.isFinite(value)||!input.checkValidity()){
-
+const el=$(id);
+const n=Number(el.value);
+if(el.value===''||!Number.isFinite(n)||!el.checkValidity()){
 alert('Please enter a valid value for '+id+'.');
-
 throw new Error('Invalid input');
-
 }
-
-return value;
-
+return n;
 }
 
 function updateDashboard(){
-
 const investments=read('investments');
-
 const savings=read('savings');
-
 const debt=read('debt');
-
-document.getElementById('netWorth').textContent=
-
-money(investments+savings-debt);
-
-document.getElementById('investmentDisplay').textContent=
-
-money(investments);
-
-document.getElementById('savingsDisplay').textContent=
-
-money(savings);
-
+Object.assign(data,{investments,savings,debt});
+$('netWorth').textContent=money(investments+savings-debt);
+$('investmentDisplay').textContent=money(investments);
+$('savingsDisplay').textContent=money(savings);
+save();
 }
+
+let chartValues=[];
+let chartPaid=[];
 
 function calculate(){
-
 const initial=read('initial');
-
 const monthly=read('monthly');
-
-const annualRate=read('rate')/100;
-
-const years=read('years');
-
-const months=years*12;
-
-const rate=Math.pow(1+annualRate,1/12)-1;
-
+const rate=Math.pow(1+read('rate')/100,1/12)-1;
+const months=read('years')*12;
 let total=initial;
-
-for(let i=0;i<months;i++){
-
+chartValues=[initial];
+chartPaid=[initial];
+for(let i=1;i<=months;i++){
 total=total*(1+rate)+monthly;
-
+if(i%12===0||i===months){
+chartValues.push(total);
+chartPaid.push(initial+monthly*i);
+}
+}
+const paid=initial+monthly*months;
+$('result').textContent=money(total);
+$('contributions').textContent='Total contributed: '+money(paid);
+$('profit').textContent='Estimated growth: '+money(total-paid);
+drawChart();
 }
 
-const invested=initial+monthly*months;
-
-document.getElementById('result').textContent=money(total);
-
-document.getElementById('contributions').textContent=
-
-'Total contributed: '+money(invested);
-
-document.getElementById('profit').textContent=
-
-'Estimated growth: '+money(total-invested);
-
+function drawChart(){
+const canvas=$('growthChart');
+const w=canvas.clientWidth;
+const h=240;
+if(w<1||chartValues.length<2)return;
+const dpr=window.devicePixelRatio||1;
+canvas.width=w*dpr;
+canvas.height=h*dpr;
+const ctx=canvas.getContext('2d');
+ctx.scale(dpr,dpr);
+const left=62,right=w-12,top=15,bottom=h-30;
+const max=Math.max(...chartValues,...chartPaid,1);
+ctx.font='10px Arial';
+for(let i=0;i<=4;i++){
+const y=bottom-(bottom-top)*i/4;
+ctx.strokeStyle='#34465a';
+ctx.beginPath();
+ctx.moveTo(left,y);
+ctx.lineTo(right,y);
+ctx.stroke();
+ctx.fillStyle='#a4b5c8';
+const v=max*i/4;
+ctx.fillText('£'+new Intl.NumberFormat('en-GB',{notation:'compact',maximumFractionDigits:1}).format(v),2,y+4);
+}
+function line(values,color){
+ctx.strokeStyle=color;
+ctx.lineWidth=2.5;
+ctx.beginPath();
+values.forEach((v,i)=>{
+const x=left+(right-left)*i/(values.length-1);
+const y=bottom-(bottom-top)*v/max;
+if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+});
+ctx.stroke();
+}
+line(chartPaid,'#eab308');
+line(chartValues,'#34d399');
+ctx.fillStyle='#a4b5c8';
+ctx.fillText('Year 0',left,bottom+20);
+ctx.textAlign='right';
+ctx.fillText('Year '+(chartValues.length-1),right,bottom+20);
 }
 
-function updateGoal(){
-
-const target=read('target');
-
-const current=read('current');
-
-const percent=current/target*100;
-
-document.getElementById('progressBar').style.width=
-
-Math.min(percent,100)+'%';
-
-document.getElementById('percentage').textContent=
-
-percent.toFixed(2)+'%';
-
-document.getElementById('remaining').textContent=
-
-money(Math.max(target-current,0))+' remaining to reach your goal.';
-
+function addGoal(){
+const name=$('goalName').value.trim();
+if(!name){alert('Enter a goal name.');return;}
+if(data.goals.length>=50){alert('Maximum 50 goals.');return;}
+data.goals.push({name,target:read('goalTarget'),current:read('goalCurrent')});
+$('goalName').value='';
+save();
+renderGoals();
 }
 
+function renderGoals(){
+const list=$('goalList');
+list.replaceChildren();
+if(!data.goals.length){
+list.textContent='No goals yet. Add your first milestone above.';
+return;
+}
+data.goals.forEach((g,i)=>{
+const card=document.createElement('div');
+card.className='card';
+const title=document.createElement('h3');
+title.textContent=g.name;
+const amount=document.createElement('div');
+amount.className='amount';
+amount.textContent=money(g.current);
+const pct=g.current/g.target*100;
+const progress=document.createElement('div');
+progress.className='progress';
+const fill=document.createElement('div');
+fill.className='fill';
+fill.style.width=Math.min(100,pct)+'%';
+progress.append(fill);
+const info=document.createElement('p');
+info.className='muted';
+info.textContent=pct.toFixed(2)+'% of '+money(g.target)+' | '+money(Math.max(0,g.target-g.current))+' remaining';
+const input=document.createElement('input');
+input.type='number';
+input.min='0';
+input.max='1000000000';
+input.value=g.current;
+input.setAttribute('aria-label','Current progress for '+g.name);
+const update=document.createElement('button');
+update.textContent='Update Progress';
+update.onclick=()=>{
+if(input.value===''||!input.checkValidity()||!Number.isFinite(Number(input.value)))return alert('Enter valid progress.');
+g.current=Number(input.value);
+save();
+renderGoals();
+};
+const remove=document.createElement('button');
+remove.className='danger';
+remove.textContent='Remove Goal';
+remove.onclick=()=>{
+if(confirm('Remove this goal?')){
+data.goals.splice(i,1);
+save();
+renderGoals();
+}
+};
+card.append(title,amount,progress,info,input,update,document.createTextNode(' '),remove);
+list.append(card);
+});
+}
+
+function addContribution(){
+const date=$('contributionDate').value;
+if(!date){alert('Select a date.');return;}
+if(data.contributions.length>=1000){alert('Maximum 1,000 records.');return;}
+data.contributions.push({date,amount:read('contributionAmount')});
+$('contributionAmount').value='';
+save();
+renderContributions();
+}
+
+function renderContributions(){
+const list=$('contributionList');
+list.replaceChildren();
+const total=data.contributions.reduce((sum,c)=>sum+c.amount,0);
+$('totalContributions').textContent=money(total);
+if(!data.contributions.length){
+list.textContent='No contributions recorded yet.';
+return;
+}
+data.contributions.map((c,i)=>({...c,i})).sort((a,b)=>b.date.localeCompare(a.date)).forEach(c=>{
+const row=document.createElement('div');
+row.className='entry';
+const text=document.createElement('div');
+text.textContent=c.date+' — '+money(c.amount);
+const remove=document.createElement('button');
+remove.className='danger';
+remove.textContent='Remove';
+remove.onclick=()=>{
+if(confirm('Remove this contribution?')){
+data.contributions.splice(c.i,1);
+save();
+renderContributions();
+}
+};
+row.append(text,remove);
+list.append(row);
+});
+}
+
+function calculateFreedom(){
+let total=read('freedomStart');
+const target=read('freedomTarget');
+const monthly=read('freedomMonthly');
+const rate=Math.pow(1+read('freedomRate')/100,1/12)-1;
+let months=0;
+while(total<target&&months<1200){
+total=total*(1+rate)+monthly;
+months++;
+}
+if(total<target){
+$('freedomResult').textContent='Over 100 years';
+$('freedomDate').textContent='Target not reached under these assumptions.';
+return;
+}
+$('freedomResult').textContent=Math.floor(months/12)+' years, '+months%12+' months';
+const date=new Date();
+date.setDate(1);
+date.setMonth(date.getMonth()+months);
+$('freedomDate').textContent='Estimated target date: '+date.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+}
+
+function clearData(){
+if(confirm('Delete all saved PoundPurpose data from this browser?')){
+data=defaults();
+try{localStorage.removeItem(key);}catch(e){}
+loadDashboard();
+renderGoals();
+renderContributions();
+}
+}
+
+function loadDashboard(){
+$('investments').value=data.investments;
+$('savings').value=data.savings;
+$('debt').value=data.debt;
 updateDashboard();
+}
 
+const today=new Date();
+$('contributionDate').value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+
+loadDashboard();
 calculate();
-
-updateGoal();
-
+renderGoals();
+renderContributions();
+calculateFreedom();
+window.addEventListener('resize',drawChart);
 </script>
-
 </body>
-
 </html>
