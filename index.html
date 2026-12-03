@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PoundPurpose | Build Wealth. Live Free.</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+
+margin:0;
+
+font-family:Arial,sans-serif;
+
+background:#081321;
+
+color:#ffffff;
+
+}
+
+header{
+
+padding:24px;
+
+background:#101f30;
+
+border-bottom:1px solid #263749;
+
+}
+
+.logo{
+
+font-size:27px;
+
+font-weight:bold;
+
+color:#34d399;
+
+}
+
+nav{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:18px;
+
+margin-top:20px;
+
+}
+
+nav a{
+
+color:#cbd5e1;
+
+text-decoration:none;
+
+font-size:14px;
+
+}
+
+.hero{
+
+padding:65px 22px;
+
+text-align:center;
+
+background:linear-gradient(135deg,#101f30,#103c35);
+
+}
+
+.hero h1{
+
+font-size:42px;
+
+margin:15px 0;
+
+}
+
+.hero p{
+
+color:#b8c9d8;
+
+line-height:1.7;
+
+}
+
+.badge{
+
+color:#34d399;
+
+font-size:12px;
+
+letter-spacing:2px;
+
+}
+
+button,.button{
+
+display:inline-block;
+
+background:#34d399;
+
+color:#081321;
+
+padding:15px 24px;
+
+border:0;
+
+border-radius:10px;
+
+font-weight:bold;
+
+font-size:16px;
+
+text-decoration:none;
+
+cursor:pointer;
+
+}
+
+section{
+
+padding:30px 20px;
+
+max-width:1100px;
+
+margin:auto;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+gap:16px;
+
+}
+
+.card{
+
+background:#122235;
+
+border:1px solid #263749;
+
+border-radius:16px;
+
+padding:22px;
+
+margin-bottom:15px;
+
+}
+
+.card h3{
+
+color:#cbd5e1;
+
+font-size:16px;
+
+}
+
+.amount{
+
+font-size:30px;
+
+color:#34d399;
+
+font-weight:bold;
+
+overflow-wrap:anywhere;
+
+}
+
+label{
+
+display:block;
+
+margin-top:16px;
+
+margin-bottom:8px;
+
+color:#cbd5e1;
+
+}
+
+input{
+
+width:100%;
+
+padding:14px;
+
+border:1px solid #34465a;
+
+border-radius:8px;
+
+background:#081321;
+
+color:white;
+
+font-size:16px;
+
+}
+
+.muted{
+
+color:#a4b5c8;
+
+font-size:14px;
+
+line-height:1.6;
+
+}
+
+.progress{
+
+height:14px;
+
+background:#263749;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin:20px 0;
+
+}
+
+#progressBar{
+
+height:100%;
+
+width:0%;
+
+background:#34d399;
+
+transition:width .3s;
+
+}
+
+.price{
+
+color:#34d399;
+
+font-size:24px;
+
+font-weight:bold;
+
+}
+
+footer{
+
+text-align:center;
+
+padding:35px 20px;
+
+background:#101f30;
+
+color:#94a3b8;
+
+font-size:13px;
+
+line-height:1.7;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">£ PoundPurpose</div>
+
+<nav>
+
+<a href="#home">Home</a>
+
+<a href="#dashboard">Dashboard</a>
+
+<a href="#calculator">Calculator</a>
+
+<a href="#goals">Goals</a>
+
+<a href="#marketplace">Marketplace</a>
+
+</nav>
+
+</header>
+
+<div class="hero" id="home">
+
+<div class="badge">YOUR FINANCIAL FUTURE</div>
+
+<h1>Build Wealth.<br>Live Free.</h1>
+
+<p>Take control of your money, track your progress and build your financial future with PoundPurpose.</p>
+
+<a class="button" href="#dashboard">Get Started</a>
+
+</div>
+
+<section id="dashboard">
+
+<h2>Your Wealth Dashboard</h2>
+
+<p class="muted">Enter example balances to explore your financial position.</p>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Total Net Worth</h3>
+
+<div class="amount" id="netWorth">£0.00</div>
+
+</div>
+
+<div class="card">
+
+<h3>Investments</h3>
+
+<div class="amount" id="investmentDisplay">£0.00</div>
+
+</div>
+
+<div class="card">
+
+<h3>Savings</h3>
+
+<div class="amount" id="savingsDisplay">£0.00</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<label>Investment balance (£)</label>
+
+<input id="investments" type="number" min="0" max="1000000000" value="0">
+
+<label>Savings balance (£)</label>
+
+<input id="savings" type="number" min="0" max="1000000000" value="0">
+
+<label>Outstanding debt (£)</label>
+
+<input id="debt" type="number" min="0" max="1000000000" value="0">
+
+<br><br>
+
+<button onclick="updateDashboard()">Update Dashboard</button>
+
+</div>
+
+</section>
+
+<section id="calculator">
+
+<h2>Investment Growth Calculator</h2>
+
+<div class="card">
+
+<label>Starting investment (£)</label>
+
+<input id="initial" type="number" min="0" max="1000000000" value="1000">
+
+<label>Monthly contribution (£)</label>
+
+<input id="monthly" type="number" min="0" max="1000000" value="500">
+
+<label>Estimated annual return (%)</label>
+
+<input id="rate" type="number" min="-99" max="100" step="0.1" value="7">
+
+<label>Investment duration (years)</label>
+
+<input id="years" type="number" min="1" max="70" value="10">
+
+<br><br>
+
+<button onclick="calculate()">Calculate Growth</button>
+
+<h3>Projected investment value</h3>
+
+<div class="amount" id="result">£0.00</div>
+
+<p id="contributions" class="muted"></p>
+
+<p id="profit" class="muted"></p>
+
+<p class="muted">Illustrative projections only. Investment returns are not guaranteed. Excludes fees, tax and inflation.</p>
+
+</div>
+
+</section>
+
+<section id="goals">
+
+<h2>Financial Milestones</h2>
+
+<div class="card">
+
+<label>Your financial target (£)</label>
+
+<input id="target" type="number" min="1" max="1000000000" value="100000">
+
+<label>Current progress (£)</label>
+
+<input id="current" type="number" min="0" max="1000000000" value="1000">
+
+<br><br>
+
+<button onclick="updateGoal()">Update Progress</button>
+
+<div class="progress">
+
+<div id="progressBar"></div>
+
+</div>
+
+<div class="amount" id="percentage">0%</div>
+
+<p id="remaining" class="muted"></p>
+
+</div>
+
+</section>
+
+<section id="marketplace">
+
+<h2>PoundPurpose Marketplace</h2>
+
+<p class="muted">Preview our future marketplace for financial tools and digital products. Example listings only.</p>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Ultimate Money Planner</h3>
+
+<p class="muted">Manage your savings, investments, spending and financial goals.</p>
+
+<div class="price">£4.99</div>
+
+<p class="muted">Coming soon</p>
+
+</div>
+
+<div class="card">
+
+<h3>Investment Tracker</h3>
+
+<p class="muted">Organise your investment portfolio and track your progress.</p>
+
+<div class="price">£3.99</div>
+
+<p class="muted">Coming soon</p>
+
+</div>
+
+<div class="card">
+
+<h3>Financial Freedom Planner</h3>
+
+<p class="muted">Create a roadmap towards your long-term financial goals.</p>
+
+<div class="price">£7.99</div>
+
+<p class="muted">Coming soon</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Become a Seller</h2>
+
+<p class="muted">Our future marketplace will help independent creators reach customers with their own digital products.</p>
+
+<p>Seller registration coming soon.</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<div class="badge">COMING SOON</div>
+
+<h2>PoundPurpose Premium</h2>
+
+<p class="muted">Advanced financial tools, detailed tracking and exclusive resources.</p>
+
+<div class="price">£4.99 / month</div>
+
+<p class="muted">Proposed membership price. No subscriptions currently available.</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<strong>PoundPurpose</strong><br>
+
+Build Wealth. Live Free.<br><br>
+
+Prototype Version 1.0<br>
+
+Educational tools only. Not financial advice.<br>
+
+No payments or customer accounts are currently available.<br>
+
+Entered balances are not permanently saved.<br><br>
+
+© 2026 PoundPurpose
+
+</footer>
+
+<script>
+
+function money(value){
+
+return new Intl.NumberFormat('en-GB',{
+
+style:'currency',
+
+currency:'GBP'
+
+}).format(value);
+
+}
+
+function read(id){
+
+const input=document.getElementById(id);
+
+const value=Number(input.value);
+
+if(input.value===''||!Number.isFinite(value)||!input.checkValidity()){
+
+alert('Please enter a valid value for '+id+'.');
+
+throw new Error('Invalid input');
+
+}
+
+return value;
+
+}
+
+function updateDashboard(){
+
+const investments=read('investments');
+
+const savings=read('savings');
+
+const debt=read('debt');
+
+document.getElementById('netWorth').textContent=
+
+money(investments+savings-debt);
+
+document.getElementById('investmentDisplay').textContent=
+
+money(investments);
+
+document.getElementById('savingsDisplay').textContent=
+
+money(savings);
+
+}
+
+function calculate(){
+
+const initial=read('initial');
+
+const monthly=read('monthly');
+
+const annualRate=read('rate')/100;
+
+const years=read('years');
+
+const months=years*12;
+
+const rate=Math.pow(1+annualRate,1/12)-1;
+
+let total=initial;
+
+for(let i=0;i<months;i++){
+
+total=total*(1+rate)+monthly;
+
+}
+
+const invested=initial+monthly*months;
+
+document.getElementById('result').textContent=money(total);
+
+document.getElementById('contributions').textContent=
+
+'Total contributed: '+money(invested);
+
+document.getElementById('profit').textContent=
+
+'Estimated growth: '+money(total-invested);
+
+}
+
+function updateGoal(){
+
+const target=read('target');
+
+const current=read('current');
+
+const percent=current/target*100;
+
+document.getElementById('progressBar').style.width=
+
+Math.min(percent,100)+'%';
+
+document.getElementById('percentage').textContent=
+
+percent.toFixed(2)+'%';
+
+document.getElementById('remaining').textContent=
+
+money(Math.max(target-current,0))+' remaining to reach your goal.';
+
+}
+
+updateDashboard();
+
+calculate();
+
+updateGoal();
+
+</script>
+
+</body>
+
+</html>
